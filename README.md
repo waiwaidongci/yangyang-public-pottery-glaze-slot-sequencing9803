@@ -15,6 +15,8 @@ python3 -m service inspect-snapshot state/demo-backup.sqlite3
 python3 -m service --db state/live.sqlite3 serve
 ```
 
+两只干陶坯的联合换序排程（大坯只进宽架、小坯可两架且早取、已审批占用边界、重试幂等与定向失效）见 [docs/PAIR_TURNOVER.md](docs/PAIR_TURNOVER.md)，可用 `make pair-demo` 或 `python3 -m service --db state/pair-demo.sqlite3 demo --scenario fixtures/pair-demo.json` 复演 15 步端到端流程。
+
 使用 Python 3.11.2。已有 pytest 的环境也可以运行 `pytest -q`。`demo` 读取 `fixtures/demo.json` 并校验每一步的响应。首次演示使用新的 SQLite 路径，下一次完整演示可换一个路径。每个业务动作都是 CLI 子命令，可用 `--input` 接收 JSON 文件或标准输入。`snapshot` 如遇同名目标会返回结构化冲突，`inspect-snapshot --sha256` 可核对预期摘要。
 
 ## 容器运行
@@ -47,10 +49,11 @@ service/             业务服务包
     operations.py      Track source-independent live facts, including timestamped corrections and removals.
     planning.py        Save recommendations along with the evidence and usage claims each proposes.
     pottery_turnover.py Sequence a glazing bench slot and a verified rack collection handoff.
+    pairing.py         Joint two-piece evening handoff: constraint-aware reordering, per-piece outcomes/reasons, selective recheck.
     workflow.py        Bind the online feed, facts, planning and review operations.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
-fixtures/            演示步骤及可复用业务示例输入
-docs/                API、运维与业务操作步骤
+fixtures/            演示步骤及可复用业务示例输入（含 pair-demo.json 两只坯联合排程复演）
+docs/                API、运维与业务操作步骤（见 PAIR_TURNOVER.md 两只坯换序规则）
 examples/            可执行的 HTTP 请求样例
 Dockerfile           Python 3.11.2 slim 镜像构建
 compose.yaml         本机 API 服务、健康检查和 SQLite 命名卷
@@ -63,4 +66,5 @@ Makefile             test、demo 和 run 快捷命令
 
 - [HTTP 接口](docs/API.md)与[HTTP 示例请求](examples/actions.http)
 - [端到端演示](docs/SCENARIO.md)
+- [两只坯联合排程](docs/PAIR_TURNOVER.md)
 - [备份与恢复](docs/OPERATIONS.md)

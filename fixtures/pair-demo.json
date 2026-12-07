@@ -1,0 +1,343 @@
+[
+  {
+    "action": "stage-glaze-room-calendar",
+    "data": {
+      "feed": "pair-feed",
+      "rows": [
+        {
+          "id": "bench-A",
+          "kind": "bench",
+          "room": "south",
+          "finishes": ["matte"],
+          "max_dimension": 42,
+          "start_at": 1796680620,
+          "end_at": 1796681200,
+          "buffer": 60,
+          "priority": 6
+        },
+        {
+          "id": "rack-East",
+          "kind": "rack",
+          "room": "south",
+          "finishes": ["matte"],
+          "max_dimension": 42,
+          "start_at": 1796681000,
+          "end_at": 1796682400,
+          "buffer": 60,
+          "priority": 6
+        },
+        {
+          "id": "rack-too-narrow",
+          "kind": "rack",
+          "room": "south",
+          "finishes": ["matte"],
+          "max_dimension": 16,
+          "start_at": 1796681000,
+          "end_at": 1796682400,
+          "buffer": 60,
+          "priority": 6
+        },
+        {
+          "id": "dirty-window",
+          "kind": "rack",
+          "room": "south",
+          "finishes": ["matte"],
+          "max_dimension": 42,
+          "start_at": 1796681500,
+          "end_at": 1796681499,
+          "buffer": 60,
+          "priority": 6
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 3
+    }
+  },
+  {
+    "action": "publish-glaze-room-calendar",
+    "data": {
+      "feed": "pair-feed",
+      "expected_version": 0,
+      "reason": "晚班交接前发布南间台面与宽/窄架目录"
+    },
+    "expect": {
+      "version": 1
+    }
+  },
+  {
+    "action": "record-clay-piece-progress",
+    "data": {
+      "fact_id": "pair-large-1",
+      "subject": "jar-large",
+      "recorded_at": 1796679988,
+      "effective_at": 1796679988,
+      "state": {
+        "kind": "piece",
+        "status": "ready",
+        "ready_at": 1796676400
+      },
+      "expected_event": 0
+    },
+    "expect": {
+      "event": 1
+    }
+  },
+  {
+    "action": "record-clay-piece-progress",
+    "data": {
+      "fact_id": "pair-small-1",
+      "subject": "bowl-small",
+      "recorded_at": 1796679990,
+      "effective_at": 1796679990,
+      "state": {
+        "kind": "piece",
+        "status": "ready",
+        "ready_at": 1796676500
+      },
+      "expected_event": 0
+    },
+    "expect": {
+      "event": 2
+    }
+  },
+  {
+    "action": "recommend-glaze-turnover-pair",
+    "data": {
+      "pair_id": "evening-pair-1",
+      "known_at": 1796680000,
+      "start_at": 1796680600,
+      "end_at": 1796683700,
+      "room": "south",
+      "finish": "matte",
+      "pieces": [
+        {
+          "piece": "jar-large",
+          "ware_cm": 25,
+          "bench_seconds": 230,
+          "dry_minimum": 360,
+          "dry_maximum": 660
+        },
+        {
+          "piece": "bowl-small",
+          "ware_cm": 12,
+          "bench_seconds": 120,
+          "dry_minimum": 180,
+          "dry_maximum": 420
+        }
+      ]
+    },
+    "expect": {
+      "status": "recommendations",
+      "pair_status": "both_scheduled",
+      "version": 1
+    }
+  },
+  {
+    "action": "recommend-glaze-turnover-pair",
+    "data": {
+      "pair_id": "evening-pair-1",
+      "known_at": 1796680000,
+      "start_at": 1796680600,
+      "end_at": 1796683700,
+      "room": "south",
+      "finish": "matte",
+      "pieces": [
+        {
+          "piece": "jar-large",
+          "ware_cm": 25,
+          "bench_seconds": 230,
+          "dry_minimum": 360,
+          "dry_maximum": 660
+        },
+        {
+          "piece": "bowl-small",
+          "ware_cm": 12,
+          "bench_seconds": 120,
+          "dry_minimum": 180,
+          "dry_maximum": 420
+        }
+      ]
+    },
+    "expect": {
+      "status": "recommendations",
+      "pair_status": "both_scheduled",
+      "version": 1
+    }
+  },
+  {
+    "action": "record-clay-piece-progress",
+    "data": {
+      "fact_id": "pair-large-hold",
+      "subject": "jar-large",
+      "recorded_at": 1796680020,
+      "effective_at": 1796680020,
+      "state": {
+        "kind": "piece",
+        "status": "hold",
+        "ready_at": 1796676400
+      },
+      "expected_event": 1
+    },
+    "expect": {
+      "event": 3
+    }
+  },
+  {
+    "action": "recheck-pair-proposal",
+    "data": {
+      "pair_id": "evening-pair-1",
+      "known_at": 1796680023
+    },
+    "expect": {
+      "validity": "partially_stale",
+      "changed": ["jar-large"]
+    }
+  },
+  {
+    "action": "record-clay-piece-progress",
+    "data": {
+      "fact_id": "pair-large-restored",
+      "subject": "jar-large",
+      "recorded_at": 1796680045,
+      "effective_at": 1796680045,
+      "state": {
+        "kind": "piece",
+        "status": "ready",
+        "ready_at": 1796676400
+      },
+      "expected_event": 3
+    },
+    "expect": {
+      "event": 4
+    }
+  },
+  {
+    "action": "recommend-glaze-turnover-pair",
+    "data": {
+      "pair_id": "evening-pair-2",
+      "known_at": 1796680050,
+      "start_at": 1796680600,
+      "end_at": 1796683700,
+      "room": "south",
+      "finish": "matte",
+      "pieces": [
+        {
+          "piece": "jar-large",
+          "ware_cm": 25,
+          "bench_seconds": 230,
+          "dry_minimum": 360,
+          "dry_maximum": 660
+        },
+        {
+          "piece": "bowl-small",
+          "ware_cm": 12,
+          "bench_seconds": 120,
+          "dry_minimum": 180,
+          "dry_maximum": 420
+        }
+      ]
+    },
+    "expect": {
+      "pair_status": "both_scheduled"
+    }
+  },
+  {
+    "action": "record-clay-piece-progress",
+    "data": {
+      "fact_id": "pair-holder-1",
+      "subject": "holder-piece",
+      "recorded_at": 1796680060,
+      "effective_at": 1796680060,
+      "state": {
+        "kind": "piece",
+        "status": "ready",
+        "ready_at": 1796676400
+      },
+      "expected_event": 0
+    },
+    "expect": {
+      "event": 5
+    }
+  },
+  {
+    "action": "recommend-glaze-turnover",
+    "data": {
+      "plan_id": "holder-plan",
+      "known_at": 1796680060,
+      "start_at": 1796680600,
+      "end_at": 1796683700,
+      "piece": "holder-piece",
+      "room": "south",
+      "finish": "matte",
+      "ware_cm": 25,
+      "bench_seconds": 230,
+      "dry_minimum": 360,
+      "dry_maximum": 660
+    },
+    "expect": {
+      "status": "recommendations",
+      "version": 1
+    }
+  },
+  {
+    "action": "open-glaze-turnover",
+    "data": {
+      "plan_id": "holder-plan",
+      "option_id": "bench-A+rack-East",
+      "handoff": "holder-review",
+      "actor": "op-lin",
+      "at": 1796680061
+    },
+    "expect": {
+      "state": "review",
+      "sequence": 1
+    }
+  },
+  {
+    "action": "review-glaze-turnover",
+    "data": {
+      "handoff": "holder-review",
+      "expected_sequence": 1,
+      "action": "approve",
+      "actor": "op-mira",
+      "at": 1796680062,
+      "note": "晚班宽架已审批占用，用于验证 pair 规划的占用边界"
+    },
+    "expect": {
+      "state": "approved",
+      "sequence": 2
+    }
+  },
+  {
+    "action": "recommend-glaze-turnover-pair",
+    "data": {
+      "pair_id": "evening-pair-3",
+      "known_at": 1796680063,
+      "start_at": 1796680600,
+      "end_at": 1796683700,
+      "room": "south",
+      "finish": "matte",
+      "pieces": [
+        {
+          "piece": "jar-large",
+          "ware_cm": 25,
+          "bench_seconds": 230,
+          "dry_minimum": 360,
+          "dry_maximum": 660
+        },
+        {
+          "piece": "bowl-small",
+          "ware_cm": 12,
+          "bench_seconds": 120,
+          "dry_minimum": 180,
+          "dry_maximum": 420
+        }
+      ]
+    },
+    "expect": {
+      "pair_status": "partial",
+      "kept": ["bowl-small"]
+    }
+  }
+]

@@ -1,5 +1,5 @@
 """Bind the online feed, facts, planning and review operations."""
-from . import feeds, handoffs, operations, planning
+from . import feeds, handoffs, operations, pairing, planning
 from . import pottery_turnover as rules
 
 
@@ -8,6 +8,7 @@ def configure(db):
     operations.configure(db)
     planning.configure(db)
     handoffs.configure(db)
+    pairing.configure(db)
 
 
 def stage(db, data):
@@ -19,6 +20,10 @@ def submit(db, data):
 
 
 def recommend(db, data):
+    # A payload carrying a joint piece list is the two-piece handoff request;
+    # the original single-piece contract remains unchanged for flat payloads.
+    if isinstance(data, dict) and {"pieces", "items", "requests"} & data.keys():
+        return pairing.recommend_pair(db, data)
     return planning.make(db, data, rules, handoffs.occupied)
 
 
@@ -35,6 +40,11 @@ ACTIONS = {
     "publish-glaze-room-calendar": feeds.publish,
     "record-clay-piece-progress": submit,
     "recommend-glaze-turnover": recommend,
+    "recommend-glaze-turnover-pair": pairing.recommend_pair,
+    "recommend-glaze-turnover-batch": pairing.recommend_pair,
+    "recommend-paired-glaze-turnover": pairing.recommend_pair,
+    "inspect-pair-proposal": pairing.inspect_pair,
+    "recheck-pair-proposal": pairing.recheck_pair,
     "open-glaze-turnover": handoffs.open_review,
     "review-glaze-turnover": transition,
     "inspect-proposal": planning.inspect,
@@ -51,4 +61,11 @@ ACTIONS = {
     **rules.ACTIONS,
 }
 
-REPLAY_ACTIONS = set()
+REPLAY_ACTIONS = {
+    # Joint recommendations are natural-key idempotent on pair_id+digest and
+    # also honour an explicit Idempotency-Key so a retried request never adds
+    # or changes the saved arrangement.
+    "recommend-glaze-turnover-pair",
+    "recommend-glaze-turnover-batch",
+    "recommend-paired-glaze-turnover",
+}
